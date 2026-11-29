@@ -44,10 +44,11 @@ export function scaleAndPositionMesh(
     }
     const rotatedSize = sub(max, min)
     const boxSize = box.size
-    const scaleX = boxSize.x / rotatedSize.x
-    const scaleY = boxSize.y / rotatedSize.y
-    const scaleZ = boxSize.z / rotatedSize.z
-    uniformScale = Math.min(scaleX, scaleY, scaleZ)
+    const scales: number[] = []
+    if (rotatedSize.x > 0) scales.push(boxSize.x / rotatedSize.x)
+    if (rotatedSize.y > 0) scales.push(boxSize.y / rotatedSize.y)
+    if (rotatedSize.z > 0) scales.push(boxSize.z / rotatedSize.z)
+    uniformScale = scales.length > 0 ? Math.min(...scales) : 1
     rotatedCenter = scale(add(min, max), 0.5)
   }
 
