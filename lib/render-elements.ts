@@ -334,10 +334,11 @@ export async function buildRenderElements(
                 scene.camera,
               )
 
-              const p00 = proj(c00, W, H, focal)!
-              const p10 = proj(c10, W, H, focal)!
-              const p01 = proj(c01, W, H, focal)!
-              const p11 = proj(c11, W, H, focal)!
+              const p00 = proj(c00, W, H, focal)
+              const p10 = proj(c10, W, H, focal)
+              const p01 = proj(c01, W, H, focal)
+              const p11 = proj(c11, W, H, focal)
+              if (!p00 || !p10 || !p01 || !p11) continue
 
               // First triangle: p00, p10, p11
               const tri0Mat = affineMatrix(
